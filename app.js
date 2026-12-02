@@ -141,11 +141,11 @@ app.get('/api/platforms', async (req, res) => {
       console.error('Fetch campaign_platforms failed:', error);
       return res.status(500).json({
         success: false,
-        message: '政見資料讀取失敗，請稍後再試。',
+        message: '服務資料讀取失敗，請稍後再試。',
       });
     }
 
-    // 為有封面的政見產生 signed read URL
+    // 為有封面的服務產生 signed read URL
     const withCovers = await Promise.all((data || []).map(async (p) => {
       const coverUrl = await getPlatformCoverSignedUrl(p.cover_image_path);
       const { cover_image_path, ...rest } = p;
@@ -165,7 +165,7 @@ app.get('/api/platforms', async (req, res) => {
   }
 });
 
-// 里民端單筆政見詳情（含 content 全文）
+// 里民端單筆服務詳情（含 content 全文）
 app.get('/api/platforms/:id', async (req, res) => {
   if (!supabase) {
     return res.status(500).json({
@@ -178,7 +178,7 @@ app.get('/api/platforms/:id', async (req, res) => {
   if (!Number.isInteger(platformId) || platformId <= 0) {
     return res.status(400).json({
       success: false,
-      message: '政見編號不正確。',
+      message: '服務編號不正確。',
     });
   }
 
@@ -194,13 +194,13 @@ app.get('/api/platforms/:id', async (req, res) => {
       if (error.code === 'PGRST116') {
         return res.status(404).json({
           success: false,
-          message: '找不到這筆政見或尚未上架。',
+          message: '找不到這筆服務或尚未上架。',
         });
       }
       console.error('Fetch platform detail failed:', error);
       return res.status(500).json({
         success: false,
-        message: '政見資料讀取失敗，請稍後再試。',
+        message: '服務資料讀取失敗，請稍後再試。',
       });
     }
 
@@ -233,7 +233,7 @@ app.post('/api/platforms/:id/agree', async (req, res) => {
   if (!Number.isInteger(platformId) || platformId <= 0) {
     return res.status(400).json({
       success: false,
-      message: '政見編號不正確。',
+      message: '服務編號不正確。',
     });
   }
 
@@ -256,22 +256,22 @@ app.post('/api/platforms/:id/agree', async (req, res) => {
       success: false,
       message:
         error.code === 'NOT_FOUND'
-          ? '找不到指定的政見資料。'
+          ? '找不到指定的服務資料。'
           : '支持票數更新失敗，請稍後再試。',
     });
   }
 });
 
 // ============================================================================
-// 競選行程 API（里民端）
+// 活動報名 API（里民端）
 //   - 列表：upcoming 第一筆為主打，列表不重複；upcoming/past 只看 start_at
 //   - 詳情：含封面、相簿（最多 6 張 signed URL）、video_url、rsvp_count、my_rsvp
 //   - RSVP：報名 INSERT / 取消 DELETE；未上架不可報名；已結束不可「新」報名，
 //           但已報名者結束後仍可取消（不擋取消）
-//   - 未上架行程對非管理員回 404
+//   - 未上架活動對非管理員回 404
 // ============================================================================
 
-// 撈取並組成行程列表：{ next, upcoming[], past[] }
+// 撈取並組成活動列表：{ next, upcoming[], past[] }
 app.get('/api/events', async (req, res) => {
   if (!supabaseAdmin) {
     return res.status(500).json({
@@ -307,7 +307,7 @@ app.get('/api/events', async (req, res) => {
       console.error('events list fetch failed:', error);
       return res.status(500).json({
         success: false,
-        message: '行程列表讀取失敗，請稍後再試。',
+        message: '活動列表讀取失敗，請稍後再試。',
       });
     }
 
@@ -363,7 +363,7 @@ app.get('/api/events', async (req, res) => {
   }
 });
 
-// 行程詳情（含相簿 signed URL、my_rsvp、rsvp_count）
+// 活動詳情（含相簿 signed URL、my_rsvp、rsvp_count）
 app.get('/api/events/:id', async (req, res) => {
   let identity;
   try {
@@ -383,7 +383,7 @@ app.get('/api/events/:id', async (req, res) => {
   if (!Number.isInteger(eventId) || eventId <= 0) {
     return res.status(400).json({
       success: false,
-      message: '行程編號不正確。',
+      message: '活動編號不正確。',
     });
   }
 
@@ -401,21 +401,21 @@ app.get('/api/events/:id', async (req, res) => {
       if (code === 'PGRST116') {
         return res.status(404).json({
           success: false,
-          message: '找不到這筆行程或尚未上架。',
+          message: '找不到這筆活動或尚未上架。',
         });
       }
       console.error('event detail fetch failed:', fetchError);
       return res.status(500).json({
         success: false,
-        message: '行程內容讀取失敗，請稍後再試。',
+        message: '活動內容讀取失敗，請稍後再試。',
       });
     }
 
-    // 未上架行程對非管理員回 404
+    // 未上架活動對非管理員回 404
     if (!eventRow.is_published && !isAdminLineUserId(identity.lineUserId)) {
       return res.status(404).json({
         success: false,
-        message: '找不到這筆行程或尚未上架。',
+        message: '找不到這筆活動或尚未上架。',
       });
     }
 
@@ -505,7 +505,7 @@ app.post('/api/events/:id/rsvp', async (req, res) => {
   if (!Number.isInteger(eventId) || eventId <= 0) {
     return res.status(400).json({
       success: false,
-      message: '行程編號不正確。',
+      message: '活動編號不正確。',
     });
   }
 
@@ -521,7 +521,7 @@ app.post('/api/events/:id/rsvp', async (req, res) => {
       if (code === 'PGRST116') {
         return res.status(404).json({
           success: false,
-          message: '找不到這筆行程。',
+          message: '找不到這筆活動。',
         });
       }
       console.error('event rsvp fetch failed:', fetchError);
@@ -534,7 +534,7 @@ app.post('/api/events/:id/rsvp', async (req, res) => {
     if (!eventRow.is_published) {
       return res.status(400).json({
         success: false,
-        message: '此行程尚未上架，無法報名。',
+        message: '此活動尚未上架，無法報名。',
       });
     }
 
@@ -543,7 +543,7 @@ app.post('/api/events/:id/rsvp', async (req, res) => {
     if (new Date(eventRow.start_at) < new Date(nowIso)) {
       return res.status(400).json({
         success: false,
-        message: '此行程已結束，無法報名。',
+        message: '此活動已結束，無法報名。',
       });
     }
 
@@ -563,7 +563,7 @@ app.post('/api/events/:id/rsvp', async (req, res) => {
       if (insertError.code === '23505') {
         return res.status(409).json({
           success: false,
-          message: '您已經報名此行程。',
+          message: '您已經報名此活動。',
         });
       }
       console.error('event rsvp insert failed:', insertError);
@@ -577,7 +577,7 @@ app.post('/api/events/:id/rsvp', async (req, res) => {
       // maybeSingle 回傳 null 也代表已存在（INSERT ... ON CONFLICT 不適用，這裡用直插）
       return res.status(409).json({
         success: false,
-        message: '您已經報名此行程。',
+        message: '您已經報名此活動。',
       });
     }
 
@@ -591,8 +591,8 @@ app.post('/api/events/:id/rsvp', async (req, res) => {
     // 管理員通知（fire-and-forget，失敗不擋里民）
     insertAdminNotification(
       'event_rsvp',
-      '行程新報名',
-      `「${eventRow.title || '行程'}」有新的報名`,
+      '活動新報名',
+      `「${eventRow.title || '活動'}」有新的報名`,
       'campaign_events',
       eventId
     );
@@ -635,7 +635,7 @@ app.delete('/api/events/:id/rsvp', async (req, res) => {
   if (!Number.isInteger(eventId) || eventId <= 0) {
     return res.status(400).json({
       success: false,
-      message: '行程編號不正確。',
+      message: '活動編號不正確。',
     });
   }
 
@@ -2342,7 +2342,7 @@ app.patch('/api/admin/feedback/:id', async (req, res) => {
 });
 
 // ============================================
-// 政見管理 API（管理員白名單）
+// 服務管理 API（管理員白名單）
 // ============================================
 
 app.delete('/api/admin/feedback/:id', async (req, res) => {
@@ -2451,10 +2451,10 @@ app.delete('/api/admin/feedback/:id', async (req, res) => {
 });
 
 // ============================================
-// 政見管理 API（管理員白名單）
+// 服務管理 API（管理員白名單）
 // ============================================
 
-// 取得政見列表（含未上架、含封面 signed URL）
+// 取得服務列表（含未上架、含封面 signed URL）
 app.get('/api/admin/platforms', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -2475,7 +2475,7 @@ app.get('/api/admin/platforms', async (req, res) => {
       console.error('admin platforms list failed:', error);
       return res.status(500).json({
         success: false,
-        message: '政見列表讀取失敗，請稍後再試。',
+        message: '服務列表讀取失敗，請稍後再試。',
       });
     }
 
@@ -2494,7 +2494,7 @@ app.get('/api/admin/platforms', async (req, res) => {
   }
 });
 
-// 取得單筆政見完整資料
+// 取得單筆服務完整資料
 app.get('/api/admin/platforms/:id', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -2503,7 +2503,7 @@ app.get('/api/admin/platforms/:id', async (req, res) => {
     if (!Number.isInteger(platformId) || platformId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '政見編號不正確。',
+        message: '服務編號不正確。',
       });
     }
 
@@ -2524,13 +2524,13 @@ app.get('/api/admin/platforms/:id', async (req, res) => {
       if (error.code === 'PGRST116') {
         return res.status(404).json({
           success: false,
-          message: '找不到這筆政見。',
+          message: '找不到這筆服務。',
         });
       }
       console.error('admin platform detail failed:', error);
       return res.status(500).json({
         success: false,
-        message: '政見資料讀取失敗，請稍後再試。',
+        message: '服務資料讀取失敗，請稍後再試。',
       });
     }
 
@@ -2546,7 +2546,7 @@ app.get('/api/admin/platforms/:id', async (req, res) => {
   }
 });
 
-// 更新政見（標題、分類、摘要、內文、排序、主打、上架狀態）
+// 更新服務（標題、分類、摘要、內文、排序、主打、上架狀態）
 app.patch('/api/admin/platforms/:id', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -2555,7 +2555,7 @@ app.patch('/api/admin/platforms/:id', async (req, res) => {
     if (!Number.isInteger(platformId) || platformId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '政見編號不正確。',
+        message: '服務編號不正確。',
       });
     }
 
@@ -2656,7 +2656,7 @@ app.patch('/api/admin/platforms/:id', async (req, res) => {
       console.error('admin platform patch failed:', updateError);
       return res.status(500).json({
         success: false,
-        message: '政見更新失敗，請稍後再試。',
+        message: '服務更新失敗，請稍後再試。',
       });
     }
 
@@ -2665,7 +2665,7 @@ app.patch('/api/admin/platforms/:id', async (req, res) => {
 
     return res.json({
       success: true,
-      message: '政見已儲存，里民端重新載入即可看到最新內容。',
+      message: '服務已儲存，里民端重新載入即可看到最新內容。',
       data: { ...rest, cover_url: coverUrl },
     });
   } catch (error) {
@@ -2673,7 +2673,7 @@ app.patch('/api/admin/platforms/:id', async (req, res) => {
   }
 });
 
-// 取得政見封面 signed upload URL
+// 取得服務封面 signed upload URL
 app.post('/api/admin/platforms/:id/cover-upload-url', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -2682,7 +2682,7 @@ app.post('/api/admin/platforms/:id/cover-upload-url', async (req, res) => {
     if (!Number.isInteger(platformId) || platformId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '政見編號不正確。',
+        message: '服務編號不正確。',
       });
     }
 
@@ -2693,7 +2693,7 @@ app.post('/api/admin/platforms/:id/cover-upload-url', async (req, res) => {
       });
     }
 
-    // 確認政見存在
+    // 確認服務存在
     const { data: exist } = await supabaseAdmin
       .from('campaign_platforms')
       .select('id, cover_image_path')
@@ -2702,7 +2702,7 @@ app.post('/api/admin/platforms/:id/cover-upload-url', async (req, res) => {
     if (!exist) {
       return res.status(404).json({
         success: false,
-        message: '找不到這筆政見。',
+        message: '找不到這筆服務。',
       });
     }
 
@@ -2737,7 +2737,7 @@ app.post('/api/admin/platforms/:id/cover-upload-url', async (req, res) => {
   }
 });
 
-// 回寫政見封面 storage_path（上傳完成後呼叫）
+// 回寫服務封面 storage_path（上傳完成後呼叫）
 app.patch('/api/admin/platforms/:id/cover', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -2746,7 +2746,7 @@ app.patch('/api/admin/platforms/:id/cover', async (req, res) => {
     if (!Number.isInteger(platformId) || platformId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '政見編號不正確。',
+        message: '服務編號不正確。',
       });
     }
 
@@ -2823,7 +2823,7 @@ app.patch('/api/admin/platforms/:id/cover', async (req, res) => {
   }
 });
 
-// 交換兩筆政見的 sort_order（避免 unique index 衝突）
+// 交換兩筆服務的 sort_order（避免 unique index 衝突）
 // 步驟：A → temp(-A_id) → B 補 A 舊位 → A 補 B 舊位
 app.post('/api/admin/platforms/swap-order', async (req, res) => {
   try {
@@ -2858,7 +2858,7 @@ app.post('/api/admin/platforms/swap-order', async (req, res) => {
     if (!aRow || !bRow) {
       return res.status(404).json({
         success: false,
-        message: '找不到其中一筆政見。',
+        message: '找不到其中一筆服務。',
       });
     }
 
@@ -2920,7 +2920,7 @@ app.post('/api/admin/platforms/swap-order', async (req, res) => {
   }
 });
 
-// 刪除政見封面
+// 刪除服務封面
 app.delete('/api/admin/platforms/:id/cover', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -2929,7 +2929,7 @@ app.delete('/api/admin/platforms/:id/cover', async (req, res) => {
     if (!Number.isInteger(platformId) || platformId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '政見編號不正確。',
+        message: '服務編號不正確。',
       });
     }
 
@@ -2950,7 +2950,7 @@ app.delete('/api/admin/platforms/:id/cover', async (req, res) => {
     if (!oldPath) {
       return res.json({
         success: true,
-        message: '本筆政見目前沒有封面。',
+        message: '本筆服務目前沒有封面。',
         data: { id: platformId, cover_image_path: null, cover_url: null },
       });
     }
@@ -2986,7 +2986,7 @@ app.delete('/api/admin/platforms/:id/cover', async (req, res) => {
 });
 
 // ============================================================================
-// 行程管理 API（管理員白名單）
+// 活動管理 API（管理員白名單）
 //   - 列表/詳情/新增/編輯/刪除
 //   - 封面上傳 URL / 回寫 / 刪除
 //   - 相簿上傳 URL / 回寫 / 刪除（每場最多 6 張，應用層限制）
@@ -2995,7 +2995,7 @@ app.delete('/api/admin/platforms/:id/cover', async (req, res) => {
 //   - 通知文案後端寫死；未設 LINE token 回明確錯誤；> 500 人第一版拒絕
 // ============================================================================
 
-// 取得行程列表（含未上架，含封面 signed URL、rsvp_count）
+// 取得活動列表（含未上架，含封面 signed URL、rsvp_count）
 app.get('/api/admin/events', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -3016,7 +3016,7 @@ app.get('/api/admin/events', async (req, res) => {
       console.error('admin events list failed:', error);
       return res.status(500).json({
         success: false,
-        message: '行程列表讀取失敗，請稍後再試。',
+        message: '活動列表讀取失敗，請稍後再試。',
       });
     }
 
@@ -3035,7 +3035,7 @@ app.get('/api/admin/events', async (req, res) => {
   }
 });
 
-// 取得單筆行程完整資料（含相簿 signed URL）
+// 取得單筆活動完整資料（含相簿 signed URL）
 app.get('/api/admin/events/:id', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -3044,7 +3044,7 @@ app.get('/api/admin/events/:id', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -3066,13 +3066,13 @@ app.get('/api/admin/events/:id', async (req, res) => {
       if (code === 'PGRST116') {
         return res.status(404).json({
           success: false,
-          message: '找不到這筆行程。',
+          message: '找不到這筆活動。',
         });
       }
       console.error('admin event detail failed:', fetchError);
       return res.status(500).json({
         success: false,
-        message: '行程資料讀取失敗，請稍後再試。',
+        message: '活動資料讀取失敗，請稍後再試。',
       });
     }
 
@@ -3180,7 +3180,7 @@ app.get('/api/admin/events/:id', async (req, res) => {
   }
 });
 
-// 新增行程（預設未上架）
+// 新增活動（預設未上架）
 app.post('/api/admin/events', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -3213,13 +3213,13 @@ app.post('/api/admin/events', async (req, res) => {
       console.error('admin event insert failed:', insertError);
       return res.status(500).json({
         success: false,
-        message: '行程新增失敗，請稍後再試。',
+        message: '活動新增失敗，請稍後再試。',
       });
     }
 
     return res.status(201).json({
       success: true,
-      message: '行程已建立，預設為未上架。',
+      message: '活動已建立，預設為未上架。',
       data: inserted,
     });
   } catch (error) {
@@ -3227,7 +3227,7 @@ app.post('/api/admin/events', async (req, res) => {
   }
 });
 
-// 編輯行程（文案/時間/地點/影片/上架狀態）
+// 編輯活動（文案/時間/地點/影片/上架狀態）
 app.patch('/api/admin/events/:id', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -3236,7 +3236,7 @@ app.patch('/api/admin/events/:id', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -3295,13 +3295,13 @@ app.patch('/api/admin/events/:id', async (req, res) => {
       if (code === 'PGRST116') {
         return res.status(404).json({
           success: false,
-          message: '找不到這筆行程。',
+          message: '找不到這筆活動。',
         });
       }
       console.error('admin event patch failed:', updateError);
       return res.status(500).json({
         success: false,
-        message: '行程更新失敗，請稍後再試。',
+        message: '活動更新失敗，請稍後再試。',
       });
     }
 
@@ -3310,7 +3310,7 @@ app.patch('/api/admin/events/:id', async (req, res) => {
 
     return res.json({
       success: true,
-      message: '行程已儲存。',
+      message: '活動已儲存。',
       data: { ...rest, cover_url: coverUrl },
     });
   } catch (error) {
@@ -3318,7 +3318,7 @@ app.patch('/api/admin/events/:id', async (req, res) => {
   }
 });
 
-// 刪除行程（cascade 相簿 + RSVP）
+// 刪除活動（cascade 相簿 + RSVP）
 app.delete('/api/admin/events/:id', async (req, res) => {
   try {
     await requireAdmin(req);
@@ -3327,7 +3327,7 @@ app.delete('/api/admin/events/:id', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -3353,7 +3353,7 @@ app.delete('/api/admin/events/:id', async (req, res) => {
     if (!eventRow) {
       return res.status(404).json({
         success: false,
-        message: '找不到這筆行程。',
+        message: '找不到這筆活動。',
       });
     }
 
@@ -3366,7 +3366,7 @@ app.delete('/api/admin/events/:id', async (req, res) => {
       console.error('admin event delete failed:', deleteError);
       return res.status(500).json({
         success: false,
-        message: '行程刪除失敗，請稍後再試。',
+        message: '活動刪除失敗，請稍後再試。',
       });
     }
 
@@ -3387,7 +3387,7 @@ app.delete('/api/admin/events/:id', async (req, res) => {
 
     return res.json({
       success: true,
-      message: '行程已刪除。',
+      message: '活動已刪除。',
       data: { id: eventId },
     });
   } catch (error) {
@@ -5013,7 +5013,7 @@ app.get('/api/admin/page-views', async (req, res) => {
       });
     }
 
-    // 姓名解析（同行程報名名單模式）：報平安稱呼 → 最近一筆反映姓名
+    // 姓名解析（同活動報名名單模式）：報平安稱呼 → 最近一筆反映姓名
     // 電話解析：報平安未退出的電話 → 最近一筆反映的電話 → null
     const userIds = [...new Set((recentRows || []).map((row) => row.line_user_id).filter(Boolean))];
     const nameMap = new Map();
@@ -5047,7 +5047,7 @@ app.get('/api/admin/page-views', async (req, res) => {
         }
       }
 
-      // 第三層姓名：好友名單的 LINE 顯示名稱（報平安 → 有事找里長 → 好友名單）
+      // 第三層姓名：好友名單的 LINE 顯示名稱（報平安 → 問題反映 → 好友名單）
       // 僅為補名稱用途，查詢失敗（如資料表尚未建立）不影響瀏覽紀錄主流程
       const unnamedIds = userIds.filter((id) => !nameMap.has(id));
       if (unnamedIds.length > 0) {
@@ -5193,7 +5193,7 @@ app.post('/api/admin/events/:id/cover-upload-url', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -5212,7 +5212,7 @@ app.post('/api/admin/events/:id/cover-upload-url', async (req, res) => {
     if (!exist) {
       return res.status(404).json({
         success: false,
-        message: '找不到這筆行程。',
+        message: '找不到這筆活動。',
       });
     }
 
@@ -5255,7 +5255,7 @@ app.patch('/api/admin/events/:id/cover', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -5339,7 +5339,7 @@ app.delete('/api/admin/events/:id/cover', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -5360,7 +5360,7 @@ app.delete('/api/admin/events/:id/cover', async (req, res) => {
     if (!oldPath) {
       return res.json({
         success: true,
-        message: '本筆行程目前沒有封面。',
+        message: '本筆活動目前沒有封面。',
         data: { id: eventId, cover_image_path: null, cover_url: null },
       });
     }
@@ -5404,7 +5404,7 @@ app.post('/api/admin/events/:id/album-upload-url', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -5423,7 +5423,7 @@ app.post('/api/admin/events/:id/album-upload-url', async (req, res) => {
     if (!exist) {
       return res.status(404).json({
         success: false,
-        message: '找不到這筆行程。',
+        message: '找不到這筆活動。',
       });
     }
 
@@ -5486,7 +5486,7 @@ app.post('/api/admin/events/:id/album', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -5654,7 +5654,7 @@ app.post('/api/admin/events/:id/notify-rsvp', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -5681,7 +5681,7 @@ app.post('/api/admin/events/:id/notify-rsvp', async (req, res) => {
     if (!eventRow) {
       return res.status(404).json({
         success: false,
-        message: '找不到這筆行程。',
+        message: '找不到這筆活動。',
       });
     }
 
@@ -5748,7 +5748,7 @@ app.post('/api/admin/events/:id/notify-wish-pool', async (req, res) => {
     if (!Number.isInteger(eventId) || eventId <= 0) {
       return res.status(400).json({
         success: false,
-        message: '行程編號不正確。',
+        message: '活動編號不正確。',
       });
     }
 
@@ -5775,7 +5775,7 @@ app.post('/api/admin/events/:id/notify-wish-pool', async (req, res) => {
     if (!eventRow) {
       return res.status(404).json({
         success: false,
-        message: '找不到這筆行程。',
+        message: '找不到這筆活動。',
       });
     }
 
@@ -6585,7 +6585,7 @@ async function runSafetyAdminCareNotifications(today) {
 
 // ============================================================================
 // 管理員通知第一期：即時 Email（Resend）
-// - 三個寫入點（新反映 / 報平安待審核 / 行程新報名）寫入 admin_notifications
+// - 三個寫入點（新反映 / 報平安待審核 / 活動新報名）寫入 admin_notifications
 //   成功後立刻逐封寄信給 ADMIN_NOTIFY_EMAILS（fire-and-forget，失敗只 log、不擋里民 201）
 // - 寄件人 ADMIN_NOTIFY_FROM（未設才 fallback onboarding@resend.dev）；
 //   Reply-To ADMIN_NOTIFY_REPLY_TO（選填，有設才帶）
@@ -6960,7 +6960,7 @@ function buildPlatformCoverStoragePath(platformId, fileUuid) {
   return `${safeId}/${safeFile}.webp`;
 }
 
-// 為單一政見封面產生 signed read URL；無封面回傳 null
+// 為單一服務封面產生 signed read URL；無封面回傳 null
 async function getPlatformCoverSignedUrl(coverPath) {
   if (!coverPath || !supabaseAdmin) return null;
   const { data, error } = await supabaseAdmin.storage
@@ -6974,7 +6974,7 @@ async function getPlatformCoverSignedUrl(coverPath) {
 }
 
 // ============================================================================
-// 行程 helper：路徑建構、signed URL、payload 正規化、通知文案（後端寫死）
+// 活動 helper：路徑建構、signed URL、payload 正規化、通知文案（後端寫死）
 // ============================================================================
 
 function buildEventCoverStoragePath(eventId, fileUuid) {
@@ -6989,8 +6989,8 @@ function buildEventAlbumStoragePath(eventId, fileUuid) {
   return `albums/${safeId}/${safeFile}.webp`;
 }
 
-// 行程封面 signed read URL；無路徑回 null
-// 行程列表縮圖 transform：長邊 1080、品質 70（原圖上傳時已壓 maxEdge 1600 WebP；
+// 活動封面 signed read URL；無路徑回 null
+// 活動列表縮圖 transform：長邊 1080、品質 70（原圖上傳時已壓 maxEdge 1600 WebP；
 // 詳情與 lightbox 用原圖，本來就在 1600～1920 帶）
 const EVENT_LIST_COVER_TRANSFORM = { width: 1080, quality: 70 };
 
@@ -7020,7 +7020,7 @@ async function getEventCoverSignedUrl(coverPath, transform = null) {
   return data.signedUrl || data.url || null;
 }
 
-// 行程時間解析：datetime-local 的值沒有時區資訊（如 '2026-11-01T11:00'），
+// 活動時間解析：datetime-local 的值沒有時區資訊（如 '2026-11-01T11:00'），
 // 一律視為台北時間（+08:00）再轉絕對時間；已帶時區（Z 或 +hh:mm）的字串原樣解析。
 // 伺服器（Vercel）時區是 UTC，若直接 new Date(naive) 會被當 UTC，存檔即 +8 偏移
 function parseEventDateTime(str) {
@@ -7030,7 +7030,7 @@ function parseEventDateTime(str) {
   return new Date(hasTz ? raw : `${raw}+08:00`);
 }
 
-// 新增行程 payload 正規化（title、start_at 為必填）
+// 新增活動 payload 正規化（title、start_at 為必填）
 function normalizeEventPayload(body = {}) {
   const title = String(body.title || '').trim();
   const description = String(body.description || '').trim();
@@ -7041,7 +7041,7 @@ function normalizeEventPayload(body = {}) {
   const endAt = String(body.end_at || '').trim();
 
   if (!title) {
-    return { success: false, message: '請填寫行程名稱。' };
+    return { success: false, message: '請填寫活動名稱。' };
   }
   if (!startAt || Number.isNaN(parseEventDateTime(startAt).getTime())) {
     return { success: false, message: '請填寫正確的開始時間。' };
@@ -7053,7 +7053,7 @@ function normalizeEventPayload(body = {}) {
     return { success: false, message: '結束時間必須晚於開始時間。' };
   }
   if (title.length > 100) {
-    return { success: false, message: '行程名稱過長，請精簡至 100 字內。' };
+    return { success: false, message: '活動名稱過長，請精簡至 100 字內。' };
   }
   if (description.length > 300) {
     return { success: false, message: '列表摘要過長，請精簡至 300 字內。' };
@@ -7081,7 +7081,7 @@ function normalizeEventPayload(body = {}) {
   return { success: true, data };
 }
 
-// 跨輯行程 payload（選擇性欄位都允許）
+// 跨輯活動 payload（選擇性欄位都允許）
 // existingStartAt：當 body 只含 end_at 但不含 start_at 時，用來對比驗證的現存 start_at（ISO 字串）
 function buildEventUpdatePayload(body = {}, existingStartAt = null) {
   const payload = {};
@@ -7089,10 +7089,10 @@ function buildEventUpdatePayload(body = {}, existingStartAt = null) {
   if (Object.prototype.hasOwnProperty.call(body, 'title')) {
     const title = String(body.title || '').trim();
     if (!title) {
-      throw Object.assign(new Error('行程名稱不可為空。'), { status: 400 });
+      throw Object.assign(new Error('活動名稱不可為空。'), { status: 400 });
     }
     if (title.length > 100) {
-      throw Object.assign(new Error('行程名稱過長，請精簡至 100 字內。'), { status: 400 });
+      throw Object.assign(new Error('活動名稱過長，請精簡至 100 字內。'), { status: 400 });
     }
     payload.title = title;
   }
@@ -7163,36 +7163,36 @@ function buildEventUpdatePayload(body = {}, existingStartAt = null) {
 
 // 通知文案：提醒已報名者
 function buildEventRsvpNotifyText(eventRow) {
-  const title = eventRow.title || '行程';
+  const title = eventRow.title || '活動';
   const startAtStr = formatEventDateTime(eventRow.start_at);
   const location = eventRow.location || '待公佈';
   return [
     `${CANDIDATE_NAME}向您問候：`,
-    `您報名的行程「${title}」即將到來！`,
+    `您報名的活動「${title}」即將到來！`,
     `時間：${startAtStr}`,
     `地點：${location}`,
     `期待與您相見，請留意當天天候與交通。`,
-    `詳情請至 LIFF 行程頁查看：${LIFF_FORM_URL}`,
+    `詳情請至 LIFF 活動頁查看：${LIFF_FORM_URL}`,
   ].join('\n');
 }
 
-// 通知文案：發送新行程通知（對象：曾使用許願池的里民）
+// 通知文案：發送新活動通知（對象：曾使用許願池的里民）
 function buildEventNewEventNotifyText(eventRow) {
-  const title = eventRow.title || '新行程';
+  const title = eventRow.title || '新活動';
   const startAtStr = formatEventDateTime(eventRow.start_at);
   const location = eventRow.location || '待公佈';
   const description = eventRow.description ? `\n${eventRow.description}` : '';
   return [
     `${CANDIDATE_NAME}向您問候：`,
-    `有新行程公告囉！`,
+    `有新活動公告囉！`,
     `${title}${description}`,
     `時間：${startAtStr}`,
     `地點：${location}`,
-    `歡迎到 LIFF 行程頁報名參加：${LIFF_FORM_URL}`,
+    `歡迎到 LIFF 活動頁報名參加：${LIFF_FORM_URL}`,
   ].join('\n');
 }
 
-// 行程時間顯示格式（YYYY/MM/DD HH:mm，固定台北時區，不隨伺服器時區變動）
+// 活動時間顯示格式（YYYY/MM/DD HH:mm，固定台北時區，不隨伺服器時區變動）
 // 台灣無日光節約，+8 小時後用 UTC getter 即為台北牆上時間；無時區字串視為台北時間
 function formatEventDateTime(isoStr) {
   if (!isoStr) return '待公佈';
@@ -7210,7 +7210,7 @@ function buildExcerpt(text, maxLen = 60) {
 }
 
 function buildFeedbackInvitation() {
-  return `您好！我是里長參選人${CANDIDATE_NAME}。如果您有任何建議或需要協助的地方，歡迎點擊下方連結填寫「有事找里長」表單，讓我為您服務：${LIFF_FORM_URL}`;
+  return `您好！我是正砂社區發展協會的${CANDIDATE_NAME}。如果您有任何建議或需要協助的地方，歡迎點擊下方連結填寫「問題反映」表單，讓我為您服務：${LIFF_FORM_URL}`;
 }
 
 // ============================================================================

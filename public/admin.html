@@ -50,7 +50,7 @@
           </div>
           <div>
             <h1 class="text-lg font-bold text-slate-900">管理後台</h1>
-            <p class="text-xs text-slate-400">電腦版 · 有事找里長 / 報平安</p>
+            <p class="text-xs text-slate-400">電腦版 · 問題反映 / 報平安</p>
           </div>
         </div>
         <div class="flex items-center gap-4">
@@ -92,13 +92,13 @@
         </div>
         <nav class="mb-5 flex flex-wrap gap-1 rounded-full bg-slate-100/80 p-1.5" aria-label="模組切換">
           <button type="button" data-module-tab="feedback" class="module-tab inline-flex h-10 flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold text-slate-500 transition hover:text-slate-700">
-            <i data-lucide="message-square" class="h-4 w-4"></i><span>有事找里長</span>
+            <i data-lucide="message-square" class="h-4 w-4"></i><span>問題反映</span>
           </button>
           <button type="button" data-module-tab="safety" class="module-tab inline-flex h-10 flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold text-slate-500 transition hover:text-slate-700">
             <i data-lucide="heart-pulse" class="h-4 w-4"></i><span>報平安</span>
           </button>
           <button type="button" data-module-tab="events" class="module-tab inline-flex h-10 flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold text-slate-500 transition hover:text-slate-700">
-            <i data-lucide="calendar-days" class="h-4 w-4"></i><span>競選行程</span>
+            <i data-lucide="calendar-days" class="h-4 w-4"></i><span>活動報名</span>
           </button>
           <button type="button" data-module-tab="bulletin" class="module-tab inline-flex h-10 flex-auto items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-sm font-semibold text-slate-500 transition hover:text-slate-700">
             <i data-lucide="megaphone" class="h-4 w-4"></i><span>公布欄</span>
@@ -393,12 +393,12 @@
         </section>
       </div>
 
-      <!-- ===== 模組：競選行程（本期唯讀：列表＋詳情＋報名名單） ===== -->
+      <!-- ===== 模組：活動報名（本期唯讀：列表＋詳情＋報名名單） ===== -->
       <div id="moduleEvents" class="hidden">
-        <!-- 行程：列表視圖 -->
+        <!-- 活動：列表視圖 -->
         <section id="eventsListView">
           <div class="mb-5 flex flex-wrap items-center justify-between gap-4">
-            <p class="text-sm text-slate-500">行程依開始時間先後排序；點列可查看詳情與報名名單。</p>
+            <p class="text-sm text-slate-500">活動依開始時間先後排序；點列可查看詳情與報名名單。</p>
             <button id="eventsRefreshButton" type="button" class="inline-flex h-10 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-slate-600 ring-1 ring-slate-200 transition hover:bg-slate-50">
               <i data-lucide="refresh-cw" class="h-4 w-4"></i><span>更新</span>
             </button>
@@ -418,13 +418,13 @@
               </thead>
               <tbody id="eventsTableBody"></tbody>
             </table>
-            <div id="eventsListEmpty" class="hidden px-6 py-20 text-center text-base text-slate-400">尚無行程</div>
+            <div id="eventsListEmpty" class="hidden px-6 py-20 text-center text-base text-slate-400">尚無活動</div>
             <div id="eventsListLoading" class="hidden px-6 py-20 text-center text-base text-slate-400">載入中…</div>
           </div>
-          <p class="mt-4 text-xs text-slate-400">新增／編輯／刪除行程請至手機 LINE「盾牌管理 → 行程管理」操作。</p>
+          <p class="mt-4 text-xs text-slate-400">新增／編輯／刪除活動請至手機 LINE「盾牌管理 → 活動管理」操作。</p>
         </section>
 
-        <!-- 行程：詳情視圖（JS 渲染） -->
+        <!-- 活動：詳情視圖（JS 渲染） -->
         <section id="eventsDetailView" class="hidden">
           <button id="eventsBackButton" type="button" class="mb-5 inline-flex items-center gap-2 text-base font-semibold text-violet-600 transition hover:text-violet-800">
             <i data-lucide="arrow-left" class="h-5 w-5"></i>
@@ -1071,7 +1071,7 @@ const state = {
     approving: false,
     rejecting: false,
   },
-  // 競選行程（本期唯讀：列表＋詳情＋報名名單）
+  // 活動報名（本期唯讀：列表＋詳情＋報名名單）
   events: {
     loaded: false,
     loading: false,
@@ -1390,10 +1390,10 @@ async function authedFetch(path, options = {}) {
 
 // 瀏覽紀錄：頁面代碼 → 中文標籤（與 DB CHECK、app.js PAGE_VIEW_CODES 對齊；管理端不記，僅供查看里民端分頁）
 const PAGE_VIEW_LABELS = {
-  platforms: '核心政見',
-  intro: '候選人介紹',
-  wish: '有事找里長',
-  schedule: '競選行程',
+  platforms: '服務項目',
+  intro: '社區公佈欄',
+  wish: '問題反映',
+  schedule: '活動報名',
   bulletin: '公布欄',
   safety: '報平安',
 };
@@ -1436,14 +1436,14 @@ async function handleRelogin() {
 
 // ============================================================================
 // 管理員通知第一期（桌面版）：鈴鐺紅點 + 未讀列表 + 點擊已讀導向
-// - 僅列未讀（unread=1）；點擊單則 → 標已讀 + 導向（反映詳情 / 報平安該筆詳情 / 行程該場詳情）
+// - 僅列未讀（unread=1）；點擊單則 → 標已讀 + 導向（反映詳情 / 報平安該筆詳情 / 活動該場詳情）
 // - 每 45 秒 + focus/visibility 回前台時靜態拉 unread-count 更新紅點
 // ============================================================================
 
 const NOTIFY_TYPE_LABELS = {
   feedback_new: '新反映',
   safety_pending: '報平安待審核',
-  event_rsvp: '行程新報名',
+  event_rsvp: '活動新報名',
   bulletin_new: '公布欄新公告',
 };
 const NOTIFY_POLL_INTERVAL_MS = 45000;
@@ -1974,7 +1974,7 @@ function switchModule(module) {
   elements.moduleRich.classList.toggle('hidden', target !== 'rich');
   elements.moduleGarbage.classList.toggle('hidden', target !== 'garbage');
   window.scrollTo({ top: 0 });
-  // 進哪個模組才載哪個（報平安／行程／公布欄／瀏覽紀錄／好友名單／動態回覆／垃圾車第一次切換才打 API）
+  // 進哪個模組才載哪個（報平安／活動／公布欄／瀏覽紀錄／好友名單／動態回覆／垃圾車第一次切換才打 API）
   if (target === 'safety' && !state.safety.loaded) {
     loadSafetyList();
   }
@@ -2473,16 +2473,16 @@ async function rejectSafetyMember() {
 }
 
 // ============================================================================
-// 競選行程（桌面版第三期：本期唯讀）
+// 活動報名（桌面版第三期：本期唯讀）
 // - 列表：GET /api/admin/events（第一次切換模組才打）；整列點擊進詳情
 // - 詳情：GET /api/admin/events/:id（含 rsvps 報名名單，與手機版同一份）
 // - 本期不做：新增／刪除／編輯文案／上傳封面相簿／取消別人報名／LINE 通知
-//   （新增／編輯／刪除請至手機 LINE「盾牌管理 → 行程管理」）
+//   （新增／編輯／刪除請至手機 LINE「盾牌管理 → 活動管理」）
 // ============================================================================
 
-// 行程時間：固定 Asia/Taipei（UTC+8）24 小時制顯示，不隨裝置時區變動
+// 活動時間：固定 Asia/Taipei（UTC+8）24 小時制顯示，不隨裝置時區變動
 // （與手機版 formatEventDateTimeDisplay 同邏輯；admin.html 既有 formatDateTime
-//   用裝置本地時區，僅供非行程欄位使用）
+//   用裝置本地時區，僅供非活動欄位使用）
 function formatEventDateTimeDisplay(iso) {
   if (!iso) return '—';
   const d = new Date(iso);
@@ -2519,7 +2519,7 @@ async function loadEventsList() {
     console.error('loadEventsList failed:', err);
     state.events.items = [];
     renderEventsList();
-    showToast(err.message || '行程列表載入失敗');
+    showToast(err.message || '活動列表載入失敗');
   } finally {
     state.events.loading = false;
     elements.eventsListLoading.classList.add('hidden');
@@ -3987,7 +3987,7 @@ async function openEventDetail(id) {
     renderEventDetail();
   } catch (err) {
     console.error('openEventDetail failed:', err);
-    showToast(err.message || '行程詳情載入失敗');
+    showToast(err.message || '活動詳情載入失敗');
     switchEventView('list');
   } finally {
     state.events.loadingDetail = false;
@@ -4064,12 +4064,12 @@ function renderEventDetail() {
 
   elements.eventsDetailBody.innerHTML = `
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-5">
-      <!-- 左欄：行程內容 -->
+      <!-- 左欄：活動內容 -->
       <div class="space-y-6 lg:col-span-3">
         <div class="rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
           <div class="flex items-start justify-between gap-4">
             <div class="min-w-0">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">行程 #${d.id}</p>
+              <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">活動 #${d.id}</p>
               <h2 class="mt-1.5 break-words text-2xl font-bold text-slate-900">${escapeHtml(d.title || '（無標題）')}</h2>
             </div>
           </div>
@@ -4102,7 +4102,7 @@ function renderEventDetail() {
       <!-- 右欄：狀態 + 報名名單 -->
       <div class="space-y-6 lg:col-span-2">
         <div class="rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
-          <p class="text-base font-bold text-slate-900">行程狀態</p>
+          <p class="text-base font-bold text-slate-900">活動狀態</p>
           <div class="mt-5 space-y-4 text-base">
             <div class="flex items-center justify-between">
               <span class="text-slate-400">上架狀態</span>
@@ -4113,7 +4113,7 @@ function renderEventDetail() {
               <span class="text-2xl font-bold text-violet-950">${Number(d.rsvp_count) || 0}<span class="ml-1 text-sm font-medium text-slate-500">人</span></span>
             </div>
           </div>
-          <p class="mt-4 text-xs leading-5 text-slate-400">新增／編輯／刪除行程請至手機 LINE「盾牌管理 → 行程管理」操作。</p>
+          <p class="mt-4 text-xs leading-5 text-slate-400">新增／編輯／刪除活動請至手機 LINE「盾牌管理 → 活動管理」操作。</p>
         </div>
 
         <div class="rounded-2xl border border-slate-200/70 bg-white p-7 shadow-sm">
@@ -4194,7 +4194,7 @@ function bindEvents() {
   elements.saveButton.addEventListener('click', saveDetail);
   elements.deleteButton.addEventListener('click', deleteDetail);
 
-  // 模組切換（許願池 / 報平安 / 行程 / 公布欄 / 瀏覽紀錄；管理端不記瀏覽紀錄）
+  // 模組切換（許願池 / 報平安 / 活動 / 公布欄 / 瀏覽紀錄；管理端不記瀏覽紀錄）
   document.querySelectorAll('[data-module-tab]').forEach((tab) => {
     tab.addEventListener('click', () => switchModule(tab.dataset.moduleTab));
   });
@@ -4222,7 +4222,7 @@ function bindEvents() {
     if (btn) copyTextToClipboard(btn.dataset.copyText);
   });
 
-  // 競選行程：更新 / 返回 / 報名電話複製（委派）
+  // 活動報名：更新 / 返回 / 報名電話複製（委派）
   elements.eventsRefreshButton.addEventListener('click', () => loadEventsList());
   elements.eventsBackButton.addEventListener('click', () => switchEventView('list'));
   elements.eventsDetailView.addEventListener('click', (e) => {

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>幸福正砂 曾思容</title>
+    <title>幸福正砂 ‧ 正砂社區發展協會</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -109,7 +109,7 @@
         backdrop-filter: blur(18px);
       }
 
-      /* 底部位板升起／收起（共用：#platformModal 政見詳情 + #eventDetailModal 行程詳情，其他 glass-modal 維持 modal-in） */
+      /* 底部位板升起／收起（共用：#platformModal 服務詳情 + #eventDetailModal 活動詳情，其他 glass-modal 維持 modal-in） */
       .platform-modal-anim {
         opacity: 0;
         transition: opacity 300ms ease-out;
@@ -275,8 +275,8 @@
           </div>
         </div>
         <div style="text-align: center">
-          <p style="font-size: 24px; font-weight: 700; color: #4c1d95; letter-spacing: 0.02em">幸福正砂 ‧ 曾思容</p>
-          <p style="margin-top: 6px; font-size: 15px; color: #8b5cf6; letter-spacing: 0.18em">正砂里長候選人</p>
+          <p style="font-size: 24px; font-weight: 700; color: #4c1d95; letter-spacing: 0.02em">幸福正砂</p>
+          <p style="margin-top: 6px; font-size: 15px; color: #8b5cf6; letter-spacing: 0.18em">正砂社區發展協會</p>
         </div>
       </div>
       <div class="app-splash__progress-track"><span id="appSplashProgressFill" class="app-splash__progress-fill"></span></div>
@@ -408,7 +408,7 @@
                 id="closeModalButton"
                 type="button"
                 class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/95 text-violet-950 shadow-md shadow-slate-900/10 ring-1 ring-violet-200/80 transition duration-200 hover:bg-violet-50 hover:text-violet-800 active:scale-95"
-                aria-label="關閉政見詳情"
+                aria-label="關閉服務詳情"
               >
                 <i data-lucide="x" class="h-5 w-5"></i>
               </button>
@@ -455,7 +455,7 @@
               id="closeEventDetailButton"
               type="button"
               class="absolute right-4 top-4 rounded-full bg-white/75 p-2 text-slate-500 shadow-sm ring-1 ring-slate-200 transition hover:text-slate-900"
-              aria-label="關閉行程詳情"
+              aria-label="關閉活動詳情"
             >
               <i data-lucide="x" class="h-4 w-4"></i>
             </button>
@@ -507,7 +507,7 @@
         </div>
       </div>
 
-      <!-- 行程詳情封面放大層（z-60 高於行程詳情 z-50；只放大封面，相簿暫不支援） -->
+      <!-- 活動詳情封面放大層（z-60 高於活動詳情 z-50；只放大封面，相簿暫不支援） -->
       <div
         id="eventCoverLightbox"
         class="fixed inset-0 z-[60] hidden cursor-zoom-out items-center justify-center bg-slate-900/85 p-4 backdrop-blur-sm"
@@ -572,15 +572,15 @@
           <div class="flex min-w-0 items-center gap-2.5">
             <img
               src="/candidate.png"
-              alt="曾思容候選人頭像"
+              alt="曾思容頭像"
               class="h-6 w-6 rounded-full object-cover ring-1 ring-violet-200/80"
             />
             <div class="min-w-0">
               <p class="truncate text-base font-semibold tracking-tight text-violet-950">
-                <span data-candidate-name>曾思容</span>
+                正砂社區發展協會
               </p>
               <p class="truncate text-[11px] font-medium tracking-[0.18em] text-violet-600">
-                正砂里長候選人
+                幸福正砂
               </p>
             </div>
           </div>
@@ -652,19 +652,19 @@
             <div class="rounded-[2rem] border border-violet-100/80 bg-white p-5 shadow-shell sm:p-6">
               <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p class="text-sm font-semibold text-violet-600">核心政見</p>
+                  <p class="text-sm font-semibold text-violet-600">服務項目</p>
                   <h2 class="mt-2 text-2xl font-semibold tracking-tight text-violet-950">
                     以超高的執行力，落實每一件重要的事
                   </h2>
                   <p class="mt-2 text-sm leading-7 text-slate-500">
-                    點擊卡片查看完整政見內容與支持按鈕。
+                    點擊卡片查看完整服務內容與支持按鈕。
                   </p>
                 </div>
                 <div
                   id="platformStatus"
                   class="rounded-full border border-violet-100 bg-violet-50 px-4 py-2 text-sm font-medium text-violet-600"
                 >
-                  正在載入核心政見資料...
+                  正在載入服務項目資料...
                 </div>
               </div>
 
@@ -718,7 +718,7 @@
                       <div class="relative h-52 w-52 rounded-full bg-gradient-to-br from-violet-50 to-rose-50 ring-1 ring-violet-100/70 sm:h-64 sm:w-64">
                         <img
                           src="/candidate.png"
-                          alt="曾思容候選人照片"
+                          alt="曾思容照片"
                           class="h-full w-full rounded-full object-cover"
                         />
                       </div>
@@ -733,7 +733,7 @@
                     以愛服務 ‧ 以心關懷
                   </h2>
                   <p class="mt-3 text-sm leading-7 text-slate-600">
-                    大家好，我是正砂里長候選人──<span data-candidate-name>曾思容</span>。這一頁，不是制式的經歷表，而是一封想對里民說的心裡話。
+                    大家好，我是正砂社區發展協會的<span data-candidate-name>曾思容</span>。這一頁，不是制式的經歷表，而是一封想對里民說的心裡話。
                   </p>
                   <div class="mt-4 flex flex-wrap justify-center gap-2 text-sm font-bold sm:justify-start">
                     <span class="rounded-full bg-violet-50 px-3.5 py-2 text-violet-700 ring-1 ring-violet-100">兩個孩子的媽媽</span>
@@ -847,7 +847,7 @@
           >
             <div class="rounded-[1.75rem] border border-violet-100/60 bg-white p-5 shadow-[0_12px_40px_rgba(31,38,135,0.07)] sm:p-6">
               <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-500">有事找里長</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-500">問題反映</p>
                 <h2 class="mt-2 text-2xl font-bold tracking-tight text-violet-950">
                   您的每一則意見，我們都會認真接住
                 </h2>
@@ -857,7 +857,7 @@
                 <div
                   id="wishSegmentedControl"
                   class="relative flex h-12 w-full select-none items-center rounded-full border border-violet-100/60 bg-violet-50/50 p-1"
-                  aria-label="有事找里長頁籤切換"
+                  aria-label="問題反映頁籤切換"
                 >
                   <span
                     id="wishSegmentSlider"
@@ -1259,12 +1259,12 @@
             <div class="rounded-[2rem] border border-violet-100/80 bg-white p-5 shadow-shell sm:p-6">
               <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p class="text-sm font-semibold text-violet-600">競選行程</p>
+                  <p class="text-sm font-semibold text-violet-600">活動報名</p>
                   <h2 class="mt-2 text-2xl font-semibold tracking-tight text-violet-950">
                     一起到現場相見
                   </h2>
                   <p class="mt-2 text-sm leading-7 text-slate-500">
-                    社區拜訪、座談交流與服務站點的公開行程，歡迎報名參加。
+                    社區拜訪、座談交流與服務站點的公開活動，歡迎報名參加。
                   </p>
                 </div>
                 <button
@@ -1287,12 +1287,12 @@
                 <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-violet-50 text-violet-500 ring-1 ring-violet-100">
                   <i data-lucide="calendar-off" class="h-6 w-6"></i>
                 </div>
-                <p class="mt-4 text-base font-semibold text-violet-950">目前尚無公開行程</p>
-                <p class="mt-2 text-sm leading-7 text-slate-500">行程陸續整理中，歡迎稍後再回來查看。</p>
+                <p class="mt-4 text-base font-semibold text-violet-950">目前尚無公開活動</p>
+                <p class="mt-2 text-sm leading-7 text-slate-500">活動陸續整理中，歡迎稍後再回來查看。</p>
               </div>
 
               <div id="eventsError" class="hidden mt-5 rounded-[1.5rem] border border-rose-200 bg-rose-50/80 px-5 py-6 text-sm leading-7">
-                <p class="font-semibold text-rose-700">行程載入失敗</p>
+                <p class="font-semibold text-rose-700">活動載入失敗</p>
                 <p id="eventsErrorText" class="mt-1 text-rose-700/90">請稍後再試。</p>
                 <button
                   type="button"
@@ -1611,7 +1611,7 @@
                       管理首頁
                     </h2>
                     <p class="mt-2 text-sm leading-7 text-slate-500">
-                      處理里民服務案件、維護政見與行程內容。
+                      處理里民服務案件、維護服務與活動內容。
                     </p>
                   </div>
                   <div class="flex items-center gap-2">
@@ -1715,9 +1715,9 @@
                     <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-50 text-violet-600 ring-1 ring-violet-100">
                       <i data-lucide="sparkles" class="h-5 w-5"></i>
                     </div>
-                    <p class="mt-4 text-base font-semibold text-violet-950">政見管理</p>
+                    <p class="mt-4 text-base font-semibold text-violet-950">服務管理</p>
                     <p class="mt-2 text-xs leading-6 text-slate-500">
-                      編輯核心政見文案、封面、排序與主打
+                      編輯服務項目文案、封面、排序與主打
                     </p>
                     <span class="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-violet-600">
                       <span>進入</span>
@@ -1733,9 +1733,9 @@
                     <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-50 text-violet-600 ring-1 ring-violet-100">
                       <i data-lucide="calendar-days" class="h-5 w-5"></i>
                     </div>
-                    <p class="mt-4 text-base font-semibold text-violet-950">行程管理</p>
+                    <p class="mt-4 text-base font-semibold text-violet-950">活動管理</p>
                     <p class="mt-2 text-xs leading-6 text-slate-500">
-                      維護競選行程、封面、相簿與報名通知
+                      維護活動、封面、相簿與報名通知
                     </p>
                     <span class="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-violet-600">
                       <span>進入</span>
@@ -1986,7 +1986,7 @@
                     <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
                     <span>返回管理首頁</span>
                   </button>
-                  <p class="text-sm font-semibold text-violet-950">政見管理</p>
+                  <p class="text-sm font-semibold text-violet-950">服務管理</p>
                 </div>
 
                 <div id="adminPlatformListLoading" class="space-y-3">
@@ -1999,12 +1999,12 @@
                   <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-violet-50 text-violet-500 ring-1 ring-violet-100">
                     <i data-lucide="inbox" class="h-6 w-6"></i>
                   </div>
-                  <p class="mt-4 text-base font-semibold text-violet-950">尚無政見資料</p>
-                  <p class="mt-2 text-sm leading-7 text-slate-500">請至 Supabase 新增政見後再回此頁面。</p>
+                  <p class="mt-4 text-base font-semibold text-violet-950">尚無服務資料</p>
+                  <p class="mt-2 text-sm leading-7 text-slate-500">請至 Supabase 新增服務後再回此頁面。</p>
                 </div>
 
                 <div id="adminPlatformListError" class="hidden rounded-[1.5rem] border border-rose-200 bg-rose-50/80 px-5 py-6 text-sm leading-7">
-                  <p class="font-semibold text-rose-700">載入政見列表失敗</p>
+                  <p class="font-semibold text-rose-700">載入服務列表失敗</p>
                   <p id="adminPlatformListErrorText" class="mt-1 text-rose-700/90">請稍後再試。</p>
                   <button
                     type="button"
@@ -2027,9 +2027,9 @@
                     class="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-input ring-1 ring-slate-200 transition hover:text-violet-700 active:scale-95"
                   >
                     <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
-                    <span>返回政見列表</span>
+                    <span>返回服務列表</span>
                   </button>
-                  <p id="adminPlatformEditTitle" class="text-sm font-semibold text-violet-950">跨輯政見</p>
+                  <p id="adminPlatformEditTitle" class="text-sm font-semibold text-violet-950">跨輯服務</p>
                 </div>
 
                 <div id="adminPlatformEditLoading" class="space-y-4">
@@ -2039,14 +2039,14 @@
                 </div>
 
                 <div id="adminPlatformEditError" class="hidden rounded-[1.5rem] border border-rose-200 bg-rose-50/80 px-5 py-6 text-sm leading-7">
-                  <p class="font-semibold text-rose-700">載入政見失敗</p>
+                  <p class="font-semibold text-rose-700">載入服務失敗</p>
                   <p id="adminPlatformEditErrorText" class="mt-1 text-rose-700/90">請稍後再試。</p>
                 </div>
 
                 <div id="adminPlatformEditContainer" class="hidden space-y-5"></div>
               </div>
 
-              <!-- 行程管理列表 -->
+              <!-- 活動管理列表 -->
               <div id="adminEventListView" class="hidden mt-6 space-y-4">
                 <div class="flex items-center justify-between gap-2">
                   <button
@@ -2064,9 +2064,9 @@
                       class="inline-flex h-9 items-center gap-1.5 rounded-full bg-violet-600 px-4 text-xs font-semibold text-white transition hover:bg-violet-500 active:scale-95"
                     >
                       <i data-lucide="plus" class="h-3.5 w-3.5"></i>
-                      <span>新增行程</span>
+                      <span>新增活動</span>
                     </button>
-                    <p class="text-sm font-semibold text-violet-950">行程管理</p>
+                    <p class="text-sm font-semibold text-violet-950">活動管理</p>
                   </div>
                 </div>
 
@@ -2080,12 +2080,12 @@
                   <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-violet-50 text-violet-500 ring-1 ring-violet-100">
                     <i data-lucide="calendar-off" class="h-6 w-6"></i>
                   </div>
-                  <p class="mt-4 text-base font-semibold text-violet-950">尚無行程</p>
-                  <p class="mt-2 text-sm leading-7 text-slate-500">點擊右上「新增行程」建立第一筆。</p>
+                  <p class="mt-4 text-base font-semibold text-violet-950">尚無活動</p>
+                  <p class="mt-2 text-sm leading-7 text-slate-500">點擊右上「新增活動」建立第一筆。</p>
                 </div>
 
                 <div id="adminEventListError" class="hidden rounded-[1.5rem] border border-rose-200 bg-rose-50/80 px-5 py-6 text-sm leading-7">
-                  <p class="font-semibold text-rose-700">載入行程列表失敗</p>
+                  <p class="font-semibold text-rose-700">載入活動列表失敗</p>
                   <p id="adminEventListErrorText" class="mt-1 text-rose-700/90">請稍後再試。</p>
                   <button
                     type="button"
@@ -2100,7 +2100,7 @@
                 <div id="adminEventListContainer" class="space-y-3"></div>
               </div>
 
-              <!-- 行程編輯 -->
+              <!-- 活動編輯 -->
               <div id="adminEventEditView" class="hidden mt-6 space-y-5">
                 <div class="flex items-center justify-between">
                   <button
@@ -2109,9 +2109,9 @@
                     class="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-xs font-semibold text-slate-700 shadow-input ring-1 ring-slate-200 transition hover:text-violet-700 active:scale-95"
                   >
                     <i data-lucide="arrow-left" class="h-3.5 w-3.5"></i>
-                    <span>返回行程列表</span>
+                    <span>返回活動列表</span>
                   </button>
-                  <p id="adminEventEditTitle" class="text-sm font-semibold text-violet-950">跨輯行程</p>
+                  <p id="adminEventEditTitle" class="text-sm font-semibold text-violet-950">跨輯活動</p>
                 </div>
 
                 <div id="adminEventEditLoading" class="space-y-4">
@@ -2121,7 +2121,7 @@
                 </div>
 
                 <div id="adminEventEditError" class="hidden rounded-[1.5rem] border border-rose-200 bg-rose-50/80 px-5 py-6 text-sm leading-7">
-                  <p class="font-semibold text-rose-700">載入行程失敗</p>
+                  <p class="font-semibold text-rose-700">載入活動失敗</p>
                   <p id="adminEventEditErrorText" class="mt-1 text-rose-700/90">請稍後再試。</p>
                 </div>
 
@@ -3138,19 +3138,7 @@
                 class="absolute top-1.5 h-1.5 w-1.5 rounded-full bg-amber-500 opacity-0 transition"
               ></span>
               <i data-lucide="sparkles" class="h-[18px] w-[18px]"></i>
-              <span class="mt-1 text-[11px] font-medium">核心政見</span>
-            </button>
-            <button
-              type="button"
-              data-tab-button="intro"
-              class="group relative flex min-h-[4.5rem] flex-col items-center justify-center rounded-full px-2 py-2 text-slate-400 transition"
-            >
-              <span
-                data-tab-indicator="intro"
-                class="absolute top-1.5 h-1.5 w-1.5 rounded-full bg-amber-500 opacity-0 transition"
-              ></span>
-              <i data-lucide="user" class="h-[18px] w-[18px]"></i>
-              <span class="mt-1 text-[11px] font-medium">候選人介紹</span>
+              <span class="mt-1 text-[11px] font-medium">服務項目</span>
             </button>
             <button
               type="button"
@@ -3162,7 +3150,7 @@
                 class="absolute top-1.5 h-1.5 w-1.5 rounded-full bg-amber-500 opacity-0 transition"
               ></span>
               <i data-lucide="message-square-heart" class="h-[18px] w-[18px]"></i>
-              <span class="mt-1 text-[11px] font-medium">有事找里長</span>
+              <span class="mt-1 text-[11px] font-medium">問題反映</span>
             </button>
             <button
               type="button"
@@ -3174,7 +3162,19 @@
                 class="absolute top-1.5 h-1.5 w-1.5 rounded-full bg-amber-500 opacity-0 transition"
               ></span>
               <i data-lucide="calendar-days" class="h-[18px] w-[18px]"></i>
-              <span class="mt-1 text-[11px] font-medium">競選行程</span>
+              <span class="mt-1 text-[11px] font-medium">活動報名</span>
+            </button>
+            <button
+              type="button"
+              data-tab-button="intro"
+              class="group relative flex min-h-[4.5rem] flex-col items-center justify-center rounded-full px-2 py-2 text-slate-400 transition"
+            >
+              <span
+                data-tab-indicator="intro"
+                class="absolute top-1.5 h-1.5 w-1.5 rounded-full bg-amber-500 opacity-0 transition"
+              ></span>
+              <i data-lucide="user" class="h-[18px] w-[18px]"></i>
+              <span class="mt-1 text-[11px] font-medium">社區公佈欄</span>
             </button>
           </div>
         </div>
@@ -3312,7 +3312,7 @@
         return PLATFORM_THEME_COLOR_MAP[key] || PLATFORM_THEME_COLOR_MAP.violet;
       }
 
-      // 政見列表摘要：優先 summary，沒有則取 description 前 50 字
+      // 服務列表摘要：優先 summary，沒有則取 description 前 50 字
       function getPlatformSummary(platform) {
         if (!platform) return '';
         const summary = String(platform.summary || '').trim();
@@ -3322,7 +3322,7 @@
         return desc.slice(0, 50) + '…';
       }
 
-      // 政見詳情全文：優先 content，沒有則用 description
+      // 服務詳情全文：優先 content，沒有則用 description
       function getPlatformContent(platform) {
         if (!platform) return '';
         const content = String(platform.content || '').trim();
@@ -3920,7 +3920,7 @@
         renderIcons();
 
         // 許願池：先不打 API（保持 inline script 載入時的空白狀態，不預設 platforms 訊息）
-        setWishStatus('已就緒，進入「有事找里長」即可載入。', 'info');
+        setWishStatus('已就緒，進入「問題反映」即可載入。', 'info');
 
         // 啟動進度：開始讀設定 / liff.init
         setSplashProgress(28);
@@ -4186,7 +4186,7 @@
       // ==========================================================================
       // 管理員通知第一期（盾牌管理首頁）：鈴鐺紅點 + 未讀列表 + 點擊已讀導向
       // - 僅列未讀（unread=1）；點擊單則 → 標已讀 + 導向對應模組
-      //   （反映詳情 / 報平安該筆詳情 / 行程該場編輯）
+      //   （反映詳情 / 報平安該筆詳情 / 活動該場編輯）
       // - 每 45 秒 + focus/visibility 回前台時靜態拉 unread-count 更新紅點
       // - 不新增底部 Tab（維持 4 個）
       // ==========================================================================
@@ -4194,7 +4194,7 @@
       const ADMIN_NOTIFY_TYPE_LABELS = {
         feedback_new: '新反映',
         safety_pending: '報平安待審核',
-        event_rsvp: '行程新報名',
+        event_rsvp: '活動新報名',
         bulletin_new: '公布欄新公告',
       };
       const ADMIN_NOTIFY_POLL_INTERVAL_MS = 45000;
@@ -4449,7 +4449,7 @@
         });
         document.addEventListener('keydown', (event) => {
           if (event.key === 'Escape') {
-            // 放大層開著優先關它，不動行程詳情
+            // 放大層開著優先關它，不動活動詳情
             if (elements.eventCoverLightbox && !elements.eventCoverLightbox.classList.contains('hidden')) {
               closeEventCoverLightbox();
             } else if (!elements.platformModal.classList.contains('hidden')) {
@@ -4482,7 +4482,7 @@
         if (elements.closeEventDetailButton) {
           elements.closeEventDetailButton.addEventListener('click', closeEventDetail);
         }
-        // 封面放大層關閉：X 鈕、點大圖、點遮罩皆可關（回到行程詳情，不關詳情本身）
+        // 封面放大層關閉：X 鈕、點大圖、點遮罩皆可關（回到活動詳情，不關詳情本身）
         if (elements.eventCoverLightboxCloseButton) {
           elements.eventCoverLightboxCloseButton.addEventListener('click', (event) => {
             event.stopPropagation();
@@ -4698,7 +4698,7 @@
         if (elements.adminListBackButton) {
           elements.adminListBackButton.addEventListener('click', () => switchAdminView('home'));
         }
-        // 政見管理事件
+        // 服務管理事件
         if (elements.adminPlatformListBackButton) {
           elements.adminPlatformListBackButton.addEventListener('click', () => switchAdminView('home'));
         }
@@ -4743,7 +4743,7 @@
           });
         }
 
-        // 行程管理事件
+        // 活動管理事件
         if (elements.adminEventListBackButton) {
           elements.adminEventListBackButton.addEventListener('click', () => switchAdminView('home'));
         }
@@ -5585,18 +5585,18 @@
           const result = await response.json();
 
           if (!response.ok || !result.success) {
-            throw new Error(result.message || '政見資料載入失敗');
+            throw new Error(result.message || '服務資料載入失敗');
           }
 
           state.platforms = Array.isArray(result.data) ? result.data : [];
           state.platformsMeta = { loadedAt: Date.now(), loading: false };
-          setPlatformStatus(`已載入 ${state.platforms.length} 項核心政見。`, 'success');
+          setPlatformStatus(`已載入 ${state.platforms.length} 項服務項目。`, 'success');
           renderPlatforms();
         } catch (error) {
           console.error('Load platforms failed:', error);
           state.platforms = [];
           state.platformsMeta = { loadedAt: null, loading: false };
-          setPlatformStatus(error.message || '政見資料載入失敗，請稍後再試。', 'error');
+          setPlatformStatus(error.message || '服務資料載入失敗，請稍後再試。', 'error');
           renderPlatforms();
         }
       }
@@ -5637,20 +5637,20 @@
       function buildPlatformCoverHtml(platform, coverUrl, variant = 'card') {
         const iconName = getPlatformIconName(platform);
         const colorClasses = getPlatformColorClasses(platform);
-        const subtitle = escapeHtml(platform.subtitle || '核心政見');
+        const subtitle = escapeHtml(platform.subtitle || '服務項目');
 
         if (coverUrl) {
           if (variant === 'hero') {
             return `
               <div class="relative aspect-[16/9] w-full overflow-hidden">
-                <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(platform.title || '政見封面')}" class="h-full w-full object-cover" loading="lazy" />
+                <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(platform.title || '服務封面')}" class="h-full w-full object-cover" loading="lazy" />
                 <div class="absolute inset-0 bg-gradient-to-t from-violet-950/40 via-transparent to-transparent"></div>
               </div>
             `;
           }
           return `
             <div class="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl">
-              <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(platform.title || '政見封面')}" class="h-full w-full object-cover" loading="lazy" />
+              <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(platform.title || '服務封面')}" class="h-full w-full object-cover" loading="lazy" />
             </div>
           `;
         }
@@ -5679,7 +5679,7 @@
         if (!state.platforms.length) {
           elements.platformList.innerHTML = `
             <div class="rounded-[1.5rem] border border-dashed border-violet-100/70 bg-white/60 px-4 py-10 text-center text-sm leading-7 text-slate-500 shadow-[0_12px_40px_rgba(15,23,42,0.05)]">
-              目前尚未載入到政見資料，請確認 Supabase 的 <code class="rounded bg-slate-200 px-1 py-0.5 text-xs">campaign_platforms</code> 表內容與 API 設定。
+              目前尚未載入到服務資料，請確認 Supabase 的 <code class="rounded bg-slate-200 px-1 py-0.5 text-xs">campaign_platforms</code> 表內容與 API 設定。
             </div>
           `;
           return;
@@ -5709,7 +5709,7 @@
                 <div class="flex items-center gap-2">
                   <span class="inline-flex items-center gap-1 rounded-full bg-violet-50 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700">
                     <span class="inline-flex h-1.5 w-1.5 rounded-full bg-violet-500"></span>
-                    ${escapeHtml(featured.subtitle || '核心政見')}
+                    ${escapeHtml(featured.subtitle || '服務項目')}
                   </span>
                   <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-600">
                     <i data-lucide="star" class="h-3 w-3" fill="currentColor" stroke-width="0"></i>
@@ -5717,7 +5717,7 @@
                   </span>
                 </div>
                 <h3 class="mt-2 text-lg font-bold leading-snug tracking-tight text-violet-950">
-                  ${escapeHtml(featured.title || '未命名政見')}
+                  ${escapeHtml(featured.title || '未命名服務')}
                 </h3>
                 ${summary ? `<p class="mt-1.5 text-sm leading-6 text-slate-500">${summary}</p>` : ''}
                 <div class="mt-3 flex items-center justify-between">
@@ -5726,7 +5726,7 @@
                     <span>${agreeCount} 人支持</span>
                   </span>
                   <span class="inline-flex items-center gap-1 text-xs font-semibold text-violet-600 transition group-hover:gap-1.5">
-                    <span>查看政見</span>
+                    <span>查看服務</span>
                     <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
                   </span>
                 </div>
@@ -5735,7 +5735,7 @@
           `;
         }
 
-        // B. 其餘政見（單欄左圖右文卡）
+        // B. 其餘服務（單欄左圖右文卡）
         rest.forEach((platform) => {
           const agreeCount = Number(platform.agree_count) || 0;
           const summary = escapeHtml(getPlatformSummary(platform));
@@ -5748,10 +5748,10 @@
               ${buildPlatformCoverHtml(platform, platform.cover_url, 'card')}
               <div class="relative flex flex-1 flex-col border-l-2 border-violet-200/50 pl-3">
                 <span class="inline-flex w-fit items-center rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-700">
-                  ${escapeHtml(platform.subtitle || '核心政見')}
+                  ${escapeHtml(platform.subtitle || '服務項目')}
                 </span>
                 <h3 class="mt-1.5 text-sm font-bold leading-snug tracking-tight text-violet-950">
-                  ${escapeHtml(platform.title || '未命名政見')}
+                  ${escapeHtml(platform.title || '未命名服務')}
                 </h3>
                 ${summary ? `<p class="mt-1 line-clamp-2 text-xs leading-5 text-slate-500">${summary}</p>` : ''}
                 <div class="mt-auto flex items-center justify-between gap-2">
@@ -5760,7 +5760,7 @@
                     <span>${agreeCount}</span>
                   </span>
                   <span class="inline-flex items-center gap-0.5 text-[11px] font-semibold text-violet-600 transition group-hover:gap-1">
-                    <span>查看政見</span>
+                    <span>查看服務</span>
                     <i data-lucide="arrow-right" class="h-3 w-3"></i>
                   </span>
                 </div>
@@ -5811,7 +5811,7 @@
             renderPlatformModal(cached);
           }
         } catch (err) {
-          console.warn('載入政見詳情失敗，顯示列表快取資料', err);
+          console.warn('載入服務詳情失敗，顯示列表快取資料', err);
           if (state.activePlatformId === Number(platformId) && !elements.platformModal.classList.contains('hidden')) {
             renderPlatformModal(cached);
           }
@@ -5851,15 +5851,15 @@
             elements.modalCoverWrap.classList.remove('hidden');
           } else {
             elements.modalCoverWrap.innerHTML = nextCoverSrc
-              ? `<img src="${escapeHtml(nextCoverSrc)}" alt="${escapeHtml(platform.title || '政見封面')}" class="aspect-[16/9] w-full object-cover" loading="lazy" />`
+              ? `<img src="${escapeHtml(nextCoverSrc)}" alt="${escapeHtml(platform.title || '服務封面')}" class="aspect-[16/9] w-full object-cover" loading="lazy" />`
               : '';
             elements.modalCoverWrap.dataset.coverPath = nextCoverPath;
             elements.modalCoverWrap.classList.toggle('hidden', !nextCoverSrc);
           }
         }
 
-        elements.modalSubtitle.textContent = platform.subtitle || '核心政見';
-        elements.modalTitle.textContent = platform.title || '未命名政見';
+        elements.modalSubtitle.textContent = platform.subtitle || '服務項目';
+        elements.modalTitle.textContent = platform.title || '未命名服務';
         if (contentLoading) {
           // 詳情 API 回來前，正文只顯示載入骨架，不用舊 description 當正文
           elements.modalDescription.innerHTML = `
@@ -5889,7 +5889,7 @@
             ? '已支持，稍後可再投'
             : '<span class="inline-flex items-center gap-2"><i data-lucide="heart" class="h-4 w-4 text-violet-600"></i><span>點擊支持</span></span>';
         elements.modalSupportHint.textContent = cooldown.active
-          ? `您剛剛已支持過這項政見，約 ${cooldown.minutesLeft} 分鐘後可再次點擊。`
+          ? `您剛剛已支持過這項服務，約 ${cooldown.minutesLeft} 分鐘後可再次點擊。`
           : '每位里民的認同，都是推動正砂改變的重要力量。';
 
         const wasHidden = elements.platformModal.classList.contains('hidden');
@@ -5915,7 +5915,7 @@
         renderIcons();
       }
 
-      // 政見詳情關閉動畫計時器：動畫結束才真正 hidden，期間擋掉重複關閉
+      // 服務詳情關閉動畫計時器：動畫結束才真正 hidden，期間擋掉重複關閉
       let platformModalCloseTimer = null;
 
       function closePlatformModal() {
@@ -5950,7 +5950,7 @@
       }
 
       // ============================================
-      // 里民端競選行程
+      // 里民端活動報名
       // ============================================
 
       async function loadEvents(options = {}) {
@@ -5989,7 +5989,7 @@
           const res = await fetch('/api/events?scope=upcoming');
           const result = await res.json();
           if (!res.ok || !result.success) {
-            throw new Error(result.message || '行程載入失敗');
+            throw new Error(result.message || '活動載入失敗');
           }
           const d = result.data || {};
           state.events.data = {
@@ -6001,7 +6001,7 @@
           state.events.refreshedAt = Date.now();
           renderEvents();
         } catch (err) {
-          state.events.error = err.message || '行程載入失敗';
+          state.events.error = err.message || '活動載入失敗';
           if (elements.eventsError) {
             elements.eventsError.classList.remove('hidden');
             if (elements.eventsErrorText) elements.eventsErrorText.textContent = state.events.error;
@@ -6041,14 +6041,14 @@
           if (variant === 'hero') {
             return `
               <div class="relative aspect-[16/9] w-full overflow-hidden">
-                <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(title || '行程封面')}" class="h-full w-full object-cover" loading="lazy" fetchpriority="high" />
+                <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(title || '活動封面')}" class="h-full w-full object-cover" loading="lazy" fetchpriority="high" />
                 <div class="absolute inset-0 bg-gradient-to-t from-violet-950/35 via-transparent to-transparent"></div>
               </div>
             `;
           }
           return `
             <div class="relative h-16 w-24 flex-shrink-0 overflow-hidden rounded-xl">
-              <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(title || '行程封面')}" class="h-full w-full object-cover" loading="lazy" />
+              <img src="${escapeHtml(coverUrl)}" alt="${escapeHtml(title || '活動封面')}" class="h-full w-full object-cover" loading="lazy" />
             </div>
           `;
         }
@@ -6083,7 +6083,7 @@
                   <span class="inline-flex items-center gap-0.5 rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-semibold text-violet-600"><span class="inline-flex h-1.5 w-1.5 rounded-full bg-amber-400"></span>下一場</span>
                   <span class="inline-flex items-center gap-0.5 text-[11px] font-medium text-slate-500"><i data-lucide="users" class="h-3 w-3"></i>${rsvpCount} 人已報名</span>
                 </div>
-                <h3 class="mt-2 text-xl font-bold tracking-tight text-violet-950">${escapeHtml(e.title || '未命名行程')}</h3>
+                <h3 class="mt-2 text-xl font-bold tracking-tight text-violet-950">${escapeHtml(e.title || '未命名活動')}</h3>
                 <p class="mt-2 text-sm leading-7 text-slate-600">${escapeHtml(e.description || '歡迎到現場相見。')}</p>
                 <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
                   <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="h-3 w-3"></i>${escapeHtml(startStr)}</span>
@@ -6098,7 +6098,7 @@
           <button type="button" data-event-id="${e.id}" class="flex w-full items-center gap-3 rounded-[1.25rem] border border-violet-100/40 bg-white p-3 text-left shadow-[0_6px_24px_rgba(31,38,135,0.05)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_36px_rgba(31,38,135,0.1)] active:scale-[0.995]">
             ${coverHtml}
             <div class="min-w-0 flex-1">
-              <p class="truncate text-sm font-semibold text-violet-950">${escapeHtml(e.title || '未命名行程')}</p>
+              <p class="truncate text-sm font-semibold text-violet-950">${escapeHtml(e.title || '未命名活動')}</p>
               <p class="mt-0.5 truncate text-xs text-slate-500">${escapeHtml(startStr)}</p>
               ${e.location ? `<p class="mt-0.5 truncate text-xs text-slate-400"><i data-lucide="map-pin" class="mr-0.5 inline h-2.5 w-2.5"></i>${escapeHtml(e.location)}</p>` : ''}
             </div>
@@ -6155,7 +6155,7 @@
         renderIcons();
       }
 
-      // 行程詳情關閉動畫計時器：動畫結束才真正 hidden，期間擋掉重複關閉（與政見 platformModalCloseTimer 同模式）
+      // 活動詳情關閉動畫計時器：動畫結束才真正 hidden，期間擋掉重複關閉（與服務 platformModalCloseTimer 同模式）
       let eventModalCloseTimer = null;
 
       function closeEventDetail() {
@@ -6181,7 +6181,7 @@
         }, 380);
       }
 
-      // ===== 行程詳情封面放大層（z-60 高於詳情 z-50；只做封面，相簿暫不支援）=====
+      // ===== 活動詳情封面放大層（z-60 高於詳情 z-50；只做封面，相簿暫不支援）=====
       function openEventCoverLightbox(src) {
         if (!elements.eventCoverLightbox || !src) return;
         const img = elements.eventCoverLightboxImage;
@@ -6225,7 +6225,7 @@
         state.events.detail.error = null;
 
         const wasHidden = elements.eventDetailModal.classList.contains('hidden');
-        // 取消進行中的關閉動畫（收起中又點開另一場行程：直接滑回定位）
+        // 取消進行中的關閉動畫（收起中又點開另一場活動：直接滑回定位）
         let cancellingClose = false;
         if (eventModalCloseTimer) {
           clearTimeout(eventModalCloseTimer);
@@ -6262,15 +6262,15 @@
           });
           const result = await res.json();
           if (!res.ok || !result.success) {
-            throw new Error(result.message || '行程詳情載入失敗');
+            throw new Error(result.message || '活動詳情載入失敗');
           }
           state.events.detail.data = result.data;
           renderEventDetail();
         } catch (err) {
-          state.events.detail.error = err.message || '行程詳情載入失敗';
+          state.events.detail.error = err.message || '活動詳情載入失敗';
           elements.eventDetailContainer.innerHTML = `
             <div class="rounded-[1rem] border border-rose-200 bg-rose-50/80 px-4 py-6 text-sm leading-7 text-rose-700">
-              <p class="font-semibold">行程詳情載入失敗</p>
+              <p class="font-semibold">活動詳情載入失敗</p>
               <p class="mt-1 text-rose-700/90">${escapeHtml(state.events.detail.error)}</p>
             </div>
           `;
@@ -6308,7 +6308,7 @@
         // 報名按鈕：已結束不顯示（start_at < now）
         const isEnded = new Date(data.start_at) < new Date();
         const rsvpBtnHtml = isEnded
-          ? `<p class="text-xs text-slate-400">行程已結束。</p>`
+          ? `<p class="text-xs text-slate-400">活動已結束。</p>`
           : myRsvp
             ? `<button type="button" data-event-rsvp-action="cancel" data-event-id="${data.id}" class="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-6 text-sm font-semibold text-rose-600 ring-1 ring-rose-200 transition hover:bg-rose-50 active:scale-95 disabled:opacity-50"><i data-lucide="user-x" class="h-4 w-4"></i><span>取消參加</span></button>`
             : `<button type="button" data-event-rsvp-action="join" data-event-id="${data.id}" class="inline-flex h-10 items-center gap-1.5 rounded-full bg-violet-600 px-6 text-sm font-semibold text-white transition hover:bg-violet-500 active:scale-95 disabled:opacity-50"><i data-lucide="user-check" class="h-4 w-4"></i><span>我要參加</span></button>`;
@@ -6325,7 +6325,7 @@
           <div class="space-y-5">
             ${coverHtml}
             <div>
-              <h3 class="text-xl font-bold tracking-tight text-violet-950">${escapeHtml(data.title || '未命名行程')}</h3>
+              <h3 class="text-xl font-bold tracking-tight text-violet-950">${escapeHtml(data.title || '未命名活動')}</h3>
               <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
                 <span class="inline-flex items-center gap-1"><i data-lucide="calendar" class="h-3 w-3"></i>${escapeHtml(startStr)}${endStr ? ' ~ ' + escapeHtml(endStr) : ''}</span>
                 ${data.location ? `<span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="h-3 w-3"></i>${escapeHtml(data.location)}</span>` : ''}
@@ -6432,7 +6432,7 @@
       async function supportPlatform(platformId) {
         const cooldown = getAgreeCooldownInfo(platformId);
         if (cooldown.active) {
-          showToast(`您剛剛已支持過這項政見，${cooldown.minutesLeft} 分鐘後可再試。`);
+          showToast(`您剛剛已支持過這項服務，${cooldown.minutesLeft} 分鐘後可再試。`);
           openPlatformModal(platformId);
           return;
         }
@@ -6779,10 +6779,10 @@
 
       // 瀏覽紀錄：頁面代碼 → 中文標籤（與 DB CHECK、app.js PAGE_VIEW_CODES 對齊；只記里民端分頁）
       const PAGE_VIEW_LABELS = {
-        platforms: '核心政見',
-        intro: '候選人介紹',
-        wish: '有事找里長',
-        schedule: '競選行程',
+        platforms: '服務項目',
+        intro: '社區公佈欄',
+        wish: '問題反映',
+        schedule: '活動報名',
         bulletin: '公布欄',
         safety: '報平安',
       };
@@ -7019,7 +7019,7 @@
           </div>
           <div class="relative mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p class="text-xs leading-6 text-slate-500">
-              未來可以從<span class="mx-1 rounded-full bg-violet-50 px-2 py-0.5 text-[11px] font-semibold text-violet-600">「有事找里長」</span>頁面查看進度。
+              未來可以從<span class="mx-1 rounded-full bg-violet-50 px-2 py-0.5 text-[11px] font-semibold text-violet-600">「問題反映」</span>頁面查看進度。
             </p>
             <button
               type="button"
@@ -7805,7 +7805,7 @@
         if (elements.adminDetailView) {
           elements.adminDetailView.classList.toggle('hidden', targetView !== 'detail');
         }
-        // 政見管理子頁：僅在 admin home/list/detail 都不是時顯示
+        // 服務管理子頁：僅在 admin home/list/detail 都不是時顯示
         const showPlatform = targetView === 'platformList' || targetView === 'platformEdit';
         if (elements.adminPlatformListView) {
           elements.adminPlatformListView.classList.toggle('hidden', targetView !== 'platformList');
@@ -7813,7 +7813,7 @@
         if (elements.adminPlatformEditView) {
           elements.adminPlatformEditView.classList.toggle('hidden', targetView !== 'platformEdit');
         }
-        // 行程管理子頁也一併隱藏（避免跨模組殘留）
+        // 活動管理子頁也一併隱藏（避免跨模組殘留）
         if (elements.adminEventListView) elements.adminEventListView.classList.add('hidden');
         if (elements.adminEventEditView) elements.adminEventEditView.classList.add('hidden');
         // 報平安管理子頁一併隱藏（避免跨模組殘留）
@@ -7847,12 +7847,12 @@
         renderIcons();
       }
 
-      // 政見管理子頁切換（platformList / platformEdit）
+      // 服務管理子頁切換（platformList / platformEdit）
       function switchAdminPlatformView(view, options = {}) {
         const targetView = ['list', 'edit'].includes(view) ? view : 'list';
         state.admin.platform.view = targetView;
 
-        // 先隱藏許願管理與行程管理相關 view
+        // 先隱藏許願管理與活動管理相關 view
         if (elements.adminHomeView) elements.adminHomeView.classList.add('hidden');
         if (elements.adminListView) elements.adminListView.classList.add('hidden');
         if (elements.adminDetailView) elements.adminDetailView.classList.add('hidden');
@@ -7889,12 +7889,12 @@
         renderIcons();
       }
 
-      // 行程管理子頁切換（eventList / eventEdit）
+      // 活動管理子頁切換（eventList / eventEdit）
       function switchAdminEventView(view, options = {}) {
         const targetView = ['list', 'edit'].includes(view) ? view : 'list';
         state.admin.event.view = targetView;
 
-        // 先隱藏許願管理與政見管理相關 view
+        // 先隱藏許願管理與服務管理相關 view
         if (elements.adminHomeView) elements.adminHomeView.classList.add('hidden');
         if (elements.adminListView) elements.adminListView.classList.add('hidden');
         if (elements.adminDetailView) elements.adminDetailView.classList.add('hidden');
@@ -8198,7 +8198,7 @@
       }
 
       // 瀏覽紀錄詳情：依時間列出這一輪看過的頁面
-      // 關閉動畫計時器＋返回鍵 pushState 記號（同核心政見的 sheet 行為）
+      // 關閉動畫計時器＋返回鍵 pushState 記號（同服務項目的 sheet 行為）
       let pvDetailCloseTimer = null;
       let pvDetailHistoryPushed = false;
 
@@ -8260,7 +8260,7 @@
         renderIcons();
       }
 
-      // 實際執行關閉動畫（380ms 後真正隱藏，同核心政見速度）
+      // 實際執行關閉動畫（380ms 後真正隱藏，同服務項目速度）
       function doCloseAdminPageViewsDetail() {
         if (!elements.adminPageViewsDetailModal || pvDetailCloseTimer) return;
         if (elements.adminPageViewsDetailModal.classList.contains('hidden')) return;
@@ -11077,13 +11077,13 @@
           });
           const result = await res.json();
           if (!res.ok || !result.success) {
-            throw new Error(result.message || '政見列表載入失敗');
+            throw new Error(result.message || '服務列表載入失敗');
           }
           state.admin.platform.items = Array.isArray(result.data) ? result.data : [];
           state.admin.platform.refreshedAt = Date.now();
           renderAdminPlatformList();
         } catch (err) {
-          state.admin.platform.error = err.message || '政見列表載入失敗';
+          state.admin.platform.error = err.message || '服務列表載入失敗';
           if (elements.adminPlatformListError) {
             elements.adminPlatformListError.classList.remove('hidden');
             const textEl = document.getElementById('adminPlatformListErrorText');
@@ -11172,15 +11172,15 @@
           });
           const result = await res.json();
           if (!res.ok || !result.success) {
-            throw new Error(result.message || '政見資料載入失敗');
+            throw new Error(result.message || '服務資料載入失敗');
           }
           state.admin.platform.edit.data = result.data;
           if (elements.adminPlatformEditTitle) {
-            elements.adminPlatformEditTitle.textContent = `跨輯：${result.data.title || '未命名政見'}`;
+            elements.adminPlatformEditTitle.textContent = `跨輯：${result.data.title || '未命名服務'}`;
           }
           renderAdminPlatformEdit();
         } catch (err) {
-          state.admin.platform.edit.error = err.message || '政見資料載入失敗';
+          state.admin.platform.edit.error = err.message || '服務資料載入失敗';
           if (elements.adminPlatformEditError) {
             elements.adminPlatformEditError.classList.remove('hidden');
             const textEl = document.getElementById('adminPlatformEditErrorText');
@@ -11219,7 +11219,7 @@
         `;
       }
 
-      // 只重繪封面區塊，不動表單其他已填欄位（與行程管理相同做法）
+      // 只重繪封面區塊，不動表單其他已填欄位（與活動管理相同做法）
       function renderPlatformCoverSection() {
         const section = document.getElementById('platformCoverSection');
         const data = state.admin.platform.edit.data;
@@ -11329,14 +11329,14 @@
           state.admin.platform.items = state.admin.platform.items.map((p) =>
             Number(p.id) === Number(edit.id) ? { ...p, ...result.data } : p
           );
-          // 清掉里民端政見快取，下次進政見頁會重抓最新資料
+          // 清掉里民端服務快取，下次進服務頁會重抓最新資料
           if (state.platformsMeta) state.platformsMeta.loadedAt = null;
           state.platforms = state.platforms.map((p) =>
             Number(p.id) === Number(result.data.id) ? { ...p, ...result.data } : p
           );
           renderAdminPlatformEdit();
           renderAdminPlatformList();
-          showToast('政見已儲存。');
+          showToast('服務已儲存。');
           if (statusEl) statusEl.textContent = '已儲存 ✓';
           setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 2000);
         } catch (err) {
@@ -11502,10 +11502,10 @@
       }
 
       // ============================================
-      // 行程管理（管理員）
+      // 活動管理（管理員）
       // ============================================
 
-      // 行程時間一律以台北時區解讀與顯示（單一來源）：
+      // 活動時間一律以台北時區解讀與顯示（單一來源）：
       // datetime-local 的值沒有時區資訊（如 '2026-11-01T11:00'），視為台北時間補 +08:00；
       // 顯示固定 +8 後用 UTC getter，不隨裝置時區變動（台灣無日光節約）
       function parseEventDateTimeValue(str) {
@@ -11552,13 +11552,13 @@
           });
           const result = await res.json();
           if (!res.ok || !result.success) {
-            throw new Error(result.message || '行程列表載入失敗');
+            throw new Error(result.message || '活動列表載入失敗');
           }
           state.admin.event.items = Array.isArray(result.data) ? result.data : [];
           state.admin.event.refreshedAt = Date.now();
           renderAdminEventList();
         } catch (err) {
-          state.admin.event.error = err.message || '行程列表載入失敗';
+          state.admin.event.error = err.message || '活動列表載入失敗';
           if (elements.adminEventListError) {
             elements.adminEventListError.classList.remove('hidden');
             const textEl = document.getElementById('adminEventListErrorText');
@@ -11622,7 +11622,7 @@
         if (state.admin.event.edit.creating) return;
         state.admin.event.edit.creating = true;
 
-        // 先以最基本的 payload 建立一筆未上架行程，再跳到編輯頁
+        // 先以最基本的 payload 建立一筆未上架活動，再跳到編輯頁
         const defaultStart = new Date();
         defaultStart.setDate(defaultStart.getDate() + 7);
         defaultStart.setHours(19, 0, 0, 0);
@@ -11633,19 +11633,19 @@
             method: 'POST',
             headers: { ...buildAuthHeaders(tokenBundle), 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              title: '新行程',
+              title: '新活動',
               start_at: defaultStart.toISOString(),
             }),
           });
           const result = await res.json();
           if (!res.ok || !result.success) {
-            throw new Error(result.message || '新增行程失敗');
+            throw new Error(result.message || '新增活動失敗');
           }
           await loadAdminEvents({ force: true });
           openAdminEventEdit(result.data.id);
-          showToast('已建立新行程，請跨輯內容。');
+          showToast('已建立新活動，請跨輯內容。');
         } catch (err) {
-          showToast(err.message || '新增行程失敗');
+          showToast(err.message || '新增活動失敗');
         } finally {
           state.admin.event.edit.creating = false;
         }
@@ -11670,15 +11670,15 @@
           });
           const result = await res.json();
           if (!res.ok || !result.success) {
-            throw new Error(result.message || '行程資料載入失敗');
+            throw new Error(result.message || '活動資料載入失敗');
           }
           state.admin.event.edit.data = result.data;
           if (elements.adminEventEditTitle) {
-            elements.adminEventEditTitle.textContent = `跨輯：${result.data.title || '未命名行程'}`;
+            elements.adminEventEditTitle.textContent = `跨輯：${result.data.title || '未命名活動'}`;
           }
           renderAdminEventEdit();
         } catch (err) {
-          state.admin.event.edit.error = err.message || '行程資料載入失敗';
+          state.admin.event.edit.error = err.message || '活動資料載入失敗';
           if (elements.adminEventEditError) {
             elements.adminEventEditError.classList.remove('hidden');
             const textEl = document.getElementById('adminEventEditErrorText');
@@ -11773,7 +11773,7 @@
             </div>
 
             <div>
-              <label class="text-xs font-semibold text-violet-700">行程名稱</label>
+              <label class="text-xs font-semibold text-violet-700">活動名稱</label>
               <input type="text" data-event-edit-input="title" value="${escapeHtml(data.title || '')}" maxlength="100" class="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-violet-300 focus:ring-2 focus:ring-violet-100" />
             </div>
 
@@ -11862,10 +11862,10 @@
 
             <div class="rounded-[1rem] border border-rose-200/70 bg-rose-50/30 p-4">
               <p class="text-xs font-semibold text-rose-700">危險區</p>
-              <p class="mt-1 text-[11px] leading-5 text-slate-500">刪除行程將一併移除封面、相簿與報名紀錄，無法復原。</p>
+              <p class="mt-1 text-[11px] leading-5 text-slate-500">刪除活動將一併移除封面、相簿與報名紀錄，無法復原。</p>
               <button type="button" data-event-edit-action="delete-event" data-event-id="${data.id}" class="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-4 text-xs font-semibold text-rose-600 ring-1 ring-rose-200 transition hover:bg-rose-50 active:scale-95">
                 <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
-                <span>刪除此行程</span>
+                <span>刪除此活動</span>
               </button>
             </div>
           </div>
@@ -12025,7 +12025,7 @@
           );
           renderAdminEventEdit();
           renderAdminEventList();
-          showToast('行程已儲存。');
+          showToast('活動已儲存。');
           if (statusEl) { statusEl.textContent = '已儲存 ✓'; setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 2000); }
         } catch (err) {
           showToast(err.message || '儲存失敗');
@@ -12249,7 +12249,7 @@
 
       async function deleteAdminEvent(eventId) {
         if (!eventId) return;
-        if (!window.confirm('確定要刪除這筆行程？封面、相簿與報名紀錄將一併移除，無法復原。')) return;
+        if (!window.confirm('確定要刪除這筆活動？封面、相簿與報名紀錄將一併移除，無法復原。')) return;
 
         try {
           const tokenBundle = await getIdentityToken();
@@ -12259,7 +12259,7 @@
           });
           const result = await res.json();
           if (!res.ok || !result.success) {
-            throw new Error(result.message || '行程刪除失敗');
+            throw new Error(result.message || '活動刪除失敗');
           }
           state.admin.event.items = state.admin.event.items.filter((e) => Number(e.id) !== Number(eventId));
           renderAdminEventList();
@@ -12267,9 +12267,9 @@
           if (Number(state.admin.event.edit.id) === Number(eventId)) {
             switchAdminEventView('list');
           }
-          showToast('行程已刪除。');
+          showToast('活動已刪除。');
         } catch (err) {
-          showToast(err.message || '行程刪除失敗');
+          showToast(err.message || '活動刪除失敗');
         }
       }
 
