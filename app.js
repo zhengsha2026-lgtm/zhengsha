@@ -31,6 +31,8 @@ const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || '';
 const hasSupabaseCredentials =
   /^https?:\/\//.test(supabaseUrl) && !supabaseAnonKey.includes('your_supabase_');
 
+// anon 客戶端僅保留作為環境設定檢查（runtimeConfig.hasSupabaseCredentials）；
+// public schema 已啟用 RLS 並對 anon/authenticated 全面拒絕，後端資料存取一律走 supabaseAdmin。
 const supabase = hasSupabaseCredentials
   ? createClient(supabaseUrl, supabaseAnonKey)
   : null;
@@ -123,7 +125,7 @@ app.get('/api/config', (req, res) => {
 });
 
 app.get('/api/platforms', async (req, res) => {
-  if (!supabase) {
+  if (!supabaseAdmin) {
     return res.status(500).json({
       success: false,
       message: 'Supabase 尚未完成設定，請先檢查環境變數。',
@@ -131,7 +133,7 @@ app.get('/api/platforms', async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('campaign_platforms')
       .select('id, sort_order, subtitle, title, description, icon, theme_color, agree_count, summary, cover_image_path, is_featured, is_published')
       .eq('is_published', true)
@@ -167,7 +169,7 @@ app.get('/api/platforms', async (req, res) => {
 
 // 里民端單筆服務詳情（含 content 全文）
 app.get('/api/platforms/:id', async (req, res) => {
-  if (!supabase) {
+  if (!supabaseAdmin) {
     return res.status(500).json({
       success: false,
       message: 'Supabase 尚未完成設定，請先檢查環境變數。',
@@ -183,7 +185,7 @@ app.get('/api/platforms/:id', async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase
+    const { data, error } = await supabaseAdmin
       .from('campaign_platforms')
       .select('id, sort_order, subtitle, title, description, icon, theme_color, agree_count, summary, content, cover_image_path, is_featured, is_published')
       .eq('id', platformId)
@@ -221,7 +223,7 @@ app.get('/api/platforms/:id', async (req, res) => {
 });
 
 app.post('/api/platforms/:id/agree', async (req, res) => {
-  if (!supabase) {
+  if (!supabaseAdmin) {
     return res.status(500).json({
       success: false,
       message: 'Supabase 尚未完成設定，請先檢查環境變數。',
@@ -8724,7 +8726,7 @@ async function handleEvent(event) {
 }
 
 async function verifySupabaseConnection() {
-  if (!supabase) {
+  if (!supabaseAdmin) {
     console.warn(
       'Supabase credentials are still placeholders. Client initialization check skipped.'
     );
@@ -8732,7 +8734,7 @@ async function verifySupabaseConnection() {
   }
 
   try {
-    const { error, count } = await supabase
+    const { error, count } = await supabaseAdmin
       .from('user_feedback')
       .select('*', { count: 'exact', head: true });
 
@@ -8749,7 +8751,7 @@ async function verifySupabaseConnection() {
 
 async function incrementPlatformAgreeCount(platformId) {
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const { data: currentRow, error: fetchError } = await supabase
+    const { data: currentRow, error: fetchError } = await supabaseAdmin
       .from('campaign_platforms')
       .select('id, agree_count')
       .eq('id', platformId)
@@ -8767,7 +8769,7 @@ async function incrementPlatformAgreeCount(platformId) {
 
     const currentCount = Number(currentRow.agree_count) || 0;
     const nextCount = currentCount + 1;
-    const { data: updatedRow, error: updateError } = await supabase
+    const { data: updatedRow, error: updateError } = await supabaseAdmin
       .from('campaign_platforms')
       .update({ agree_count: nextCount })
       .eq('id', platformId)

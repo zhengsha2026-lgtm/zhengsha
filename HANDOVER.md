@@ -292,6 +292,12 @@
 - Bucket 名稱：`platform-covers`（private）— 政見封面
 - Bucket 名稱：`event-covers`（private）— 行程封面，路徑格式 `{event_id}/{uuid}.webp`
 
+### Row Level Security（2026-12-09）
+- **migration `018_enable_rls.sql`（⚠️ 需手動於 Supabase SQL Editor 執行；冪等可重跑）**：public schema 全部 20 張表 `ENABLE ROW LEVEL SECURITY`，並對 `anon` / `authenticated` 建立 **RESTRICTIVE 全命令拒絕政策** `deny_all_anon_authenticated`（`USING (false) WITH CHECK (false)`）；另含 DO 迴圈保險（清單外/未來新增的 public 表一併啟用）＋結尾驗證查詢（列出 `rls_enabled` 與 `policy_count`）。
+- 效果：anon 直連 PostgREST 讀不到任何資料、寫入被拒（消掉 Dashboard「Table publicly accessible」警告）；`service_role` 具 `BYPASSRLS`，後端不受影響。
+- **配套程式調整（非邏輯變更）**：`app.js` 5 處原本使用 anon client 的呼叫已改用 `supabaseAdmin`——`GET /api/platforms`、`GET /api/platforms/:id`、`POST /api/platforms/:id/agree` 的 guard 與 `incrementPlatformAgreeCount`（讀＋寫）、`verifySupabaseConnection`。anon client 僅保留於 `runtimeConfig.hasSupabaseCredentials` 設定檢查。
+- Storage 既有 RLS 政策未動（本 migration 只碰 `public` schema）。
+
 ---
 
 ## 7. 主要 API
